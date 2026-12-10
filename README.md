@@ -1,18 +1,20 @@
-# 👋🧩 Morphe Patches template
+# 👋🧩 Daechil Smart Life Patches
 
-Template repository for Morphe Patches.
+Patches for the Smart Life app (`com.tuya.smartlife`), for use with Morphe.
 
 ## ❓ About
 
-Patches for apps I like.
+Work in progress. Planned patches: removing ads and recommendation screens, a one-tap
+**PC power-on** button (smart plug off → 10 s → on), and a Griffin-style theme.
+See the [design](docs/superpowers/specs/2026-12-10-smartlife-patches-design.md).
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+The patched app needs the official Morphe **"Spoof signature"** patch so Tuya's cloud still accepts it.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/Daechil/smartlife-patches
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=Daechil/smartlife-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 

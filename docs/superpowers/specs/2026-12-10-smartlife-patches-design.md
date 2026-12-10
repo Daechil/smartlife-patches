@@ -29,9 +29,16 @@ Smart Life build that:
 
 - Built from `MorpheApp/morphe-patches-template` (patcher 2.8.2, Gradle plugin 2.3.0). Patches in
   Kotlin, extension code in Java (min API 26).
-- Re-signing changes the APK signature. The Tuya cloud is expected to check the app signature, so the
-  official Morphe patch **"Spoof signature"** (`all/misc/signature`) must work for this app.
-- The owner asked for **microG** (Morphe GmsCore). It covers Google sign-in and push only; it does not
+- Re-signing changes the APK signature. The **signature-spoof** ("Identity Crisis") patch makes local
+  PackageManager checks see the original signature. This is the official Morphe universal patch
+  `all/misc/fix/spoofsignature` — it is reused directly from the official source in Morphe Manager, NOT
+  duplicated into this bundle (less code, audited, and Manager merges patches across sources in one run).
+- **Login is Google sign-in** (owner, 2026-12-10). Google OAuth verifies the app's real signing
+  certificate server-side via Play Services, which a local signature spoof does not change, so Google
+  login may still fail after re-signing. Stage 0 is the test. If it fails, microG (GmsCore support) is
+  the fallback — but the official GmsCore patches are hardcoded for YouTube/Music/Reddit, so a Smart Life
+  version has to be built from the decompile (Task 4 recon), and only then.
+- microG (Morphe GmsCore) covers Google sign-in and push only; it does not
   fix the Tuya signature check. Add it only if stage 0 shows that Google services break after
   re-signing.
 - NOTICE §7c: the project name must not be "Morphe". The bundle is named "Daechil Smart Life Patches".
